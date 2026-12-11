@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import {
   ArrowDownToLine,
+  ArrowLeft,
   ArrowUpFromLine,
   Camera,
   Check,
@@ -524,20 +525,29 @@ export function App() {
         {/* Pairing Panel (When not connected) */}
         {mode !== 'home' && connState !== 'connected' && (
           <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 space-y-5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-semibold">
-                  {mode === 'send' ? 'Send Files — Pair Device' : 'Receive Files — Pair Device'}
-                </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  {mode === 'send'
-                    ? 'Share your pairing code with the receiver, then paste their response.'
-                    : 'Paste the sender’s pairing code to generate your response.'}
-                </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={handleDisconnect}
+                  aria-label="Back to home"
+                  className="p-1.5 -ml-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+                <div>
+                  <h2 className="text-lg font-semibold">
+                    {mode === 'send' ? 'Send Files — Pair Device' : 'Receive Files — Pair Device'}
+                  </h2>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    {mode === 'send'
+                      ? 'Share your pairing code with the receiver, then paste their response.'
+                      : 'Paste the sender’s pairing code to generate your response.'}
+                  </p>
+                </div>
               </div>
               <button
                 onClick={handleDisconnect}
-                className="text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 shrink-0"
               >
                 Cancel
               </button>
