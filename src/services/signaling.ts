@@ -13,12 +13,16 @@ export class SignalingClient {
   private url: string;
 
   constructor(url?: string) {
-    this.url =
+    let raw =
       url ||
       import.meta.env.VITE_SIGNALING_URL ||
       (typeof window !== 'undefined' && window.location.hostname === 'localhost'
         ? 'ws://localhost:8080'
         : '');
+    raw = raw.trim().replace(/\/+$/, '');
+    if (raw.startsWith('https://')) raw = 'wss://' + raw.slice(8);
+    else if (raw.startsWith('http://')) raw = 'ws://' + raw.slice(7);
+    this.url = raw;
   }
 
   public isConfigured(): boolean {
@@ -41,7 +45,7 @@ export class SignalingClient {
         const timeout = setTimeout(() => {
           ws.close();
           reject(new Error('Signaling server timed out.'));
-        }, 4000);
+        }, 15000);
 
         ws.onopen = () => {
           clearTimeout(timeout);
